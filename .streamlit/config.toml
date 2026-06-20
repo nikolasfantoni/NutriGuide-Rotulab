@@ -1,0 +1,30 @@
+[client]
+# Desabilita a capacidade de arrastar e soltar arquivos
+showUploadedFileActions = true
+toolbarMode = "minimal"
+
+
+[server]
+# Melhora a performance em produção
+enableCORS = false
+enableXsrfProtection = true
+headless = true
+
+[browser]
+# Não coleta estatísticas de uso
+gatherUsageStats = false
+
+[ui]
+# Esconde completamente o header do Streamlit
+hideTopBar = false
+hideSidebarNav = true
+# Esconde opções do menu
+showScreencastRecorder = false
+
+[theme]
+# Força o tema claro como padrão
+base = "light"
+primaryColor = "#4CAF50"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f0f2f6"
+textColor = "#262730"
