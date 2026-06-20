@@ -181,7 +181,7 @@ auth.create_user('admin2', 'senhaforte', 'admin')
 #### Passos
 
 ```bash
-cd D:\TacoKivy
+cd D:\NutriGuide
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -303,7 +303,7 @@ sudo apt install docker-compose
 #### Docker Compose (recomendado)
 
 ```powershell
-cd D:\TacoKivy
+cd D:\NutriGuide
 docker-compose up -d --build
 docker-compose logs -f
 docker-compose down
@@ -332,7 +332,7 @@ O workflow de CI/CD foi projetado para deploy automático na branch `main`.
 - Projeto no GitHub
 - AWS Lightsail rodando
 - Docker e Docker Compose instalados no Lightsail
-- Código clonado em `/home/ubuntu/TacoKivy`
+- Código clonado em `/home/ubuntu/NutriGuide`
 
 #### Criar chave SSH para GitHub Actions
 
@@ -362,30 +362,30 @@ Certifique-se que existem:
 #### Permissão do script de deploy
 
 ```bash
-cd /home/ubuntu/TacoKivy
+cd /home/ubuntu/NutriGuide
 chmod +x deploy.sh
 ```
 
 #### Configurar Git no VPS
 
 ```bash
-cd /home/ubuntu/TacoKivy
+cd /home/ubuntu/NutriGuide
 git config pull.rebase false
-sudo chown -R ubuntu:ubuntu /home/ubuntu/TacoKivy
+sudo chown -R ubuntu:ubuntu /home/ubuntu/NutriGuide
 git config credential.helper store
 ```
 
 #### Salvar credenciais GitHub com Token
 
 ```bash
-cd /home/ubuntu/TacoKivy
+cd /home/ubuntu/NutriGuide
 git pull origin main
 ```
 
 #### Testar o workflow
 
 ```powershell
-cd D:\TacoKivy
+cd D:\NutriGuide
 echo "# Test deploy" >> README.md
 git add .
 git commit -m "Test CI/CD deployment"
@@ -404,7 +404,7 @@ Quando há push para `main`:
 
 1. GitHub Actions detecta o push
 2. Conecta via SSH ao Lightsail
-3. Navega para `/home/ubuntu/TacoKivy`
+3. Navega para `/home/ubuntu/NutriGuide`
 4. Puxa mudanças do GitHub
 5. Para containers Docker
 6. Reconstrói e inicia containers
@@ -534,7 +534,7 @@ chmod 600 ~/.ssh/github_actions_deploy
 ### Erro: git pull failed
 
 ```bash
-cd /home/ubuntu/TacoKivy
+cd /home/ubuntu/NutriGuide
 git status
 git stash
 git pull origin main
@@ -549,7 +549,7 @@ sudo usermod -aG docker ubuntu
 ### Ver logs do deploy no VPS
 
 ```bash
-cd /home/ubuntu/TacoKivy
+cd /home/ubuntu/NutriGuide
 sudo docker-compose logs -f
 ```
 
